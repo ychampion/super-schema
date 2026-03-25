@@ -10,7 +10,7 @@ Turn one idea into a runnable, versioned, cloneable prototype in one command.
 - 3-10 design and architecture variations
 - GitHub-ready output that can be published immediately
 
-[Open the live docs](https://ychampion.github.io/super-schema/) • [Read the command contract](./docs/command-reference.md) • [Copy the canonical prompt](./prompts/super-schema-system-prompt.md)
+[Open the live docs](http://xapp.me/super-schema/) • [Read the command contract](./docs/command-reference.md) • [Copy the canonical prompt](./prompts/super-schema-system-prompt.md)
 
 ![Super Schema landing preview](./docs/assets/preview-docs.png)
 
@@ -85,10 +85,10 @@ super-schema-output/
 
 The first public showcase lives inside this repo and is deployed with GitHub Pages:
 
-- [Showcase overview](https://ychampion.github.io/super-schema/showcase/llm-hardware-benchmarking/index.html)
-- [Interactive prototype](https://ychampion.github.io/super-schema/showcase/llm-hardware-benchmarking/super-schema-output/ui/index.html)
-- [Variation comparison](https://ychampion.github.io/super-schema/showcase/llm-hardware-benchmarking/super-schema-output/variations/comparison.html)
-- [ERD + flow diagrams](https://ychampion.github.io/super-schema/showcase/llm-hardware-benchmarking/super-schema-output/diagrams/index.html)
+- [Showcase overview](http://xapp.me/super-schema/showcase/llm-hardware-benchmarking/index.html)
+- [Interactive prototype](http://xapp.me/super-schema/showcase/llm-hardware-benchmarking/super-schema-output/ui/index.html)
+- [Variation comparison](http://xapp.me/super-schema/showcase/llm-hardware-benchmarking/super-schema-output/variations/comparison.html)
+- [ERD + flow diagrams](http://xapp.me/super-schema/showcase/llm-hardware-benchmarking/super-schema-output/diagrams/index.html)
 
 ![LLM hardware benchmarking showcase preview](./docs/assets/preview-showcase.png)
 
