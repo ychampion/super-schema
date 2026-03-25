@@ -1,0 +1,37 @@
+flowchart LR
+    subgraph A["1. Catalog and configure"]
+      A1["Register model family and variant"]
+      A2["Register accelerator SKU and hardware config"]
+      A3["Choose software stack and runtime profile"]
+    end
+
+    subgraph B["2. Launch benchmark batch"]
+      B1["Create experiment batch"]
+      B2["Select benchmark suite and benchmark cases"]
+      B3["Queue inference runs per region and hardware config"]
+    end
+
+    subgraph C["3. Execute and score"]
+      C1["Capture latency, throughput, cost, and energy measurements"]
+      C2["Attach quality scores and artifacts"]
+      C3["Label runs with tags and audit mutations"]
+    end
+
+    subgraph D["4. Review and act"]
+      D1["Render dashboards and saved views"]
+      D2["Trigger alerts when thresholds drift"]
+      D3["Compare models, hardware, and runtime presets"]
+    end
+
+    A1 --> B1
+    A2 --> B3
+    A3 --> B3
+    B1 --> B2
+    B2 --> B3
+    B3 --> C1
+    C1 --> C2
+    C2 --> C3
+    C1 --> D1
+    C2 --> D3
+    C3 --> D2
+    D1 --> D3

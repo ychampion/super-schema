@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Variation v3</title>
+    <style>
+      body { margin: 0; font-family: "Trebuchet MS", sans-serif; background: #f4efe7; color: #1f1b16; }
+      .page { padding: 1.5rem; display: grid; gap: 1rem; }
+      .hero, .grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
+      .card { background: rgba(255,255,255,0.86); border-radius: 1.6rem; padding: 1.2rem; box-shadow: 0 22px 50px rgba(36,31,25,0.1); border: 1px solid rgba(36,31,25,0.08); }
+      .eyebrow { font-size: 0.76rem; letter-spacing: 0.18em; text-transform: uppercase; color: #a4511e; }
+      h1, h2 { margin: 0.3rem 0 0.7rem; font-family: Georgia, serif; }
+      .metric { display: grid; gap: 0.4rem; }
+      .metric strong { font-size: 2.2rem; }
+      ul { margin: 0; padding-left: 1.1rem; line-height: 1.8; }
+      @media (max-width: 900px) { .hero, .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <section class="hero">
+        <article class="card">
+          <p class="eyebrow">Variation v3</p>
+          <h1>Executive cockpit for a benchmark SaaS product</h1>
+          <p>Shift the center of gravity from operator workflow to customer value, tenant expansion, and benchmark product packaging.</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Schema stance</p>
+          <h2>Tenant and billing first</h2>
+          <p>Add product packaging, contract health, onboarding state, and benchmark subscriptions around the existing run telemetry core.</p>
+        </article>
+      </section>
+      <section class="grid">
+        <article class="card metric">
+          <span class="eyebrow">Expansion potential</span>
+          <strong>$182k</strong>
+          <span>Weighted annual upside from customers requesting private benchmark packs.</span>
+        </article>
+        <article class="card metric">
+          <span class="eyebrow">Benchmark stickiness</span>
+          <strong>92%</strong>
+          <span>Share of workspaces returning to compare a new model within seven days.</span>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Board view</p>
+          <h2>What leadership sees</h2>
+          <ul>
+            <li>Which model families win enough to justify productization</li>
+            <li>Which hardware tiers improve margin without hurting quality</li>
+            <li>Which customer segments need dedicated benchmark packs</li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Sales engineer mode</p>
+          <h2>Demo surfaces</h2>
+          <ul>
+            <li>Customer-facing leaderboard filtered to their workload</li>
+            <li>Hardware pricing guardrails with one-click scenario export</li>
+            <li>Competitive comparison stories tied to actual benchmark evidence</li>
+          </ul>
+        </article>
+      </section>
+    </div>
+  </body>
+</html>

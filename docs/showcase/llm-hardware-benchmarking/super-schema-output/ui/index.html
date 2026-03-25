@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLM Hardware Benchmarking Platform</title>
+    <link rel="icon" href="../../../../favicon.svg" type="image/svg+xml" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ember: "#a4511e",
+              slateink: "#1c1b18",
+              tide: "#0f766e",
+              flax: "#f3e7d7"
+            }
+          }
+        }
+      };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="bg-[#f7f0e7] text-slateink">
+    <div class="mx-auto min-h-screen max-w-[1500px] px-4 py-4 lg:px-8">
+      <header class="grid gap-4 rounded-[2rem] border border-black/10 bg-white/75 p-6 shadow-2xl backdrop-blur lg:grid-cols-[1.4fr,0.8fr]">
+        <div class="space-y-5">
+          <div class="inline-flex items-center gap-3 rounded-full bg-tide/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.28em] text-tide">
+            Super-Schema Showcase
+            <span class="rounded-full bg-white px-3 py-1 text-[10px] text-slate-500">LLM hardware benchmarking</span>
+          </div>
+          <div class="space-y-3">
+            <p class="text-sm uppercase tracking-[0.3em] text-slate-500">Frontier lab operator console</p>
+            <h1 class="max-w-4xl text-4xl font-semibold leading-none text-slateink md:text-6xl">
+              Track model quality, hardware cost, and benchmark drift in one live surface.
+            </h1>
+            <p class="max-w-3xl text-base leading-7 text-slate-600 md:text-lg">
+              This browser prototype mirrors the generated schema with a fake API, editable collections,
+              live charts, alerts, dark mode, and switchable UI variations.
+            </p>
+          </div>
+          <div class="rounded-[1.6rem] bg-[#17181c] p-4 font-mono text-sm text-white shadow-xl">
+            <span class="text-[#4ee0c8]">/super-schema</span>
+            "LLM hardware benchmarking platform with models, accelerators, benchmarks, hardware configs,
+            inference runs, quality scores, and user dashboards"
+          </div>
+        </div>
+        <div class="space-y-4 rounded-[1.8rem] border border-black/10 bg-[#fbf7f1] p-5">
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="control-block">
+              <span>Search</span>
+              <input id="global-search" type="search" placeholder="model, run, alert" />
+            </label>
+            <label class="control-block">
+              <span>Collection</span>
+              <select id="collection-switch"></select>
+            </label>
+            <label class="control-block">
+              <span>Quick filter</span>
+              <select id="quick-filter"></select>
+            </label>
+            <label class="control-block">
+              <span>Variation</span>
+              <select id="variation-switch">
+                <option value="">Main prototype</option>
+                <option value="../variations/v1/index.html">Variation v1 · operator wall</option>
+                <option value="../variations/v2/index.html">Variation v2 · research notebook</option>
+                <option value="../variations/v3/index.html">Variation v3 · executive cockpit</option>
+              </select>
+            </label>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button id="dark-mode-toggle" class="chip-button" type="button">Toggle dark mode</button>
+            <button id="new-record" class="chip-button chip-button--solid" type="button">Add record</button>
+            <a class="chip-button" href="../diagrams/index.html">Open diagrams</a>
+            <a class="chip-button" href="../variations/comparison.html">Compare variations</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4" id="metric-grid"></section>
+
+      <section class="mt-6 grid gap-6 xl:grid-cols-[1.2fr,1fr]">
+        <article class="panel-card">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Benchmark telemetry</p>
+              <h2>Cost vs throughput</h2>
+            </div>
+            <span class="badge">Chart.js</span>
+          </div>
+          <canvas id="cost-chart" height="180"></canvas>
+        </article>
+        <article class="panel-card">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Quality profile</p>
+              <h2>Run quality by benchmark suite</h2>
+            </div>
+            <span class="badge">Normalized scores</span>
+          </div>
+          <canvas id="quality-chart" height="180"></canvas>
+        </article>
+      </section>
+
+      <section class="mt-6 grid gap-6 xl:grid-cols-[1.3fr,0.7fr]">
+        <article class="panel-card min-h-[34rem]">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Editable collections</p>
+              <h2 id="table-title">Collection explorer</h2>
+            </div>
+            <span id="table-count" class="badge">0 rows</span>
+          </div>
+          <div class="overflow-auto">
+            <table class="w-full min-w-[720px] border-separate border-spacing-y-3">
+              <thead>
+                <tr id="table-head"></tr>
+              </thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <aside class="panel-card flex flex-col gap-5">
+          <div>
+            <p class="eyebrow">Inspector</p>
+            <h2 id="detail-title">Select a record</h2>
+            <p id="detail-description" class="text-sm leading-7 text-slate-600">
+              Click any row to inspect, edit, or delete it.
+            </p>
+          </div>
+          <div id="detail-fields" class="detail-grid"></div>
+          <form id="editor-form" class="hidden space-y-4 rounded-[1.5rem] border border-dashed border-black/15 bg-[#f7f1e8] p-4">
+            <div class="flex items-center justify-between">
+              <h3 id="editor-title" class="text-xl font-semibold">Edit record</h3>
+              <button id="cancel-edit" class="chip-button" type="button">Cancel</button>
+            </div>
+            <div id="editor-fields" class="grid gap-3"></div>
+            <div class="flex gap-3">
+              <button class="chip-button chip-button--solid" type="submit">Save changes</button>
+              <button id="delete-record" class="chip-button chip-button--danger hidden" type="button">Delete</button>
+            </div>
+          </form>
+        </aside>
+      </section>
+
+      <section class="mt-6 panel-card">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Variation switch</p>
+            <h2>Preview alternate product directions</h2>
+          </div>
+          <span class="badge">Live iframe</span>
+        </div>
+        <div class="overflow-hidden rounded-[1.8rem] border border-black/10">
+          <iframe
+            id="variation-frame"
+            src="../variations/v1/index.html"
+            title="Variation preview"
+            class="h-[720px] w-full border-0"
+          ></iframe>
+        </div>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

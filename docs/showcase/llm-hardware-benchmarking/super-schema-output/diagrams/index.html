@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLM Benchmarking Diagrams</title>
+    <link rel="icon" href="../../../../favicon.svg" type="image/svg+xml" />
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script>
+      window.addEventListener("DOMContentLoaded", async () => {
+        mermaid.initialize({ startOnLoad: false, theme: "neutral" });
+
+        async function render(id, file) {
+          const text = await fetch(file).then((response) => response.text());
+          const { svg } = await mermaid.render(`${id}-svg`, text);
+          document.getElementById(id).innerHTML = svg;
+        }
+
+        await Promise.all([
+          render("erd", "./erd.mermaid"),
+          render("flows", "./flows.mermaid"),
+        ]);
+      });
+    </script>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        background: #f5f0e8;
+        color: #1d1b18;
+      }
+
+      .page {
+        width: min(1200px, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: 2rem 0 3rem;
+      }
+
+      .card {
+        margin-top: 1.5rem;
+        padding: 1.4rem;
+        border-radius: 1.4rem;
+        background: rgba(255, 255, 255, 0.85);
+        box-shadow: 0 24px 60px rgba(29, 27, 24, 0.12);
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+
+      .legend span {
+        padding: 0.6rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+      }
+
+      .platform { background: rgba(15, 118, 110, 0.14); }
+      .catalog { background: rgba(164, 81, 30, 0.14); }
+      .execution { background: rgba(25, 26, 29, 0.12); }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>LLM hardware benchmarking diagrams</h1>
+      <p>
+        The ERD stays normalized while the flow diagram focuses on operator-facing
+        movement through the product.
+      </p>
+      <div class="legend">
+        <span class="platform">Platform and governance</span>
+        <span class="catalog">Reference and catalog entities</span>
+        <span class="execution">Execution, telemetry, and scoring</span>
+      </div>
+      <section class="card">
+        <h2>Entity relationship diagram</h2>
+        <div id="erd"></div>
+      </section>
+      <section class="card">
+        <h2>Key user flows</h2>
+        <div id="flows"></div>
+      </section>
+    </div>
+  </body>
+</html>

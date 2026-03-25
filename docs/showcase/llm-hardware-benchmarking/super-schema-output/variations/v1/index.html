@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Variation v1</title>
+    <style>
+      body { margin: 0; font-family: "Trebuchet MS", sans-serif; background: #07131a; color: #e7fff9; }
+      .page { padding: 1.5rem; display: grid; gap: 1rem; }
+      .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1rem; }
+      .card { background: rgba(9, 28, 32, 0.88); border: 1px solid rgba(105, 213, 196, 0.18); border-radius: 1.4rem; padding: 1rem; box-shadow: 0 18px 40px rgba(0,0,0,0.35); }
+      .eyebrow { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: #69d5c4; }
+      h1, h2 { margin: 0.2rem 0 0.8rem; font-family: Georgia, serif; }
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+      .kpis strong { display: block; font-size: 2rem; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { padding: 0.75rem; border-bottom: 1px solid rgba(105, 213, 196, 0.12); text-align: left; }
+      .status { border-radius: 999px; padding: 0.3rem 0.65rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+      .green { background: rgba(22,163,74,0.16); color: #93f3a5; }
+      .amber { background: rgba(202,138,4,0.16); color: #facc15; }
+      .red { background: rgba(220,38,38,0.16); color: #fca5a5; }
+      @media (max-width: 900px) { .hero, .kpis { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <section class="hero">
+        <article class="card">
+          <p class="eyebrow">Variation v1</p>
+          <h1>Operator wall for benchmark triage</h1>
+          <p>Pre-rolled marts feed live status boards, so ops can react without opening model details first.</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Schema stance</p>
+          <h2>Heavy rollups</h2>
+          <p>Push quality, cost, and latency into denormalized scorecards optimized for dashboards and alert thresholds.</p>
+        </article>
+      </section>
+      <section class="kpis">
+        <article class="card"><span class="eyebrow">Runs online</span><strong>118</strong>7 queued into live compare.</article>
+        <article class="card"><span class="eyebrow">Critical alerts</span><strong>4</strong>Latency and hallucination spikes need review.</article>
+        <article class="card"><span class="eyebrow">Best cluster</span><strong>H200 x8</strong>Best frontier balance this morning.</article>
+        <article class="card"><span class="eyebrow">Budget winner</span><strong>L40S x4</strong>Strong spend/throughput ratio.</article>
+      </section>
+      <section class="card">
+        <p class="eyebrow">Fleet queue</p>
+        <h2>Active and recent runs</h2>
+        <table>
+          <thead><tr><th>Run</th><th>Model</th><th>Hardware</th><th>Latency p95</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>run_071</td><td>Champion Ultra INT8</td><td>Frontier B200 x8</td><td>61 ms</td><td><span class="status green">Completed</span></td></tr>
+            <tr><td>run_083</td><td>OpenWeights Code FP8</td><td>Frontier H200 x8</td><td>74 ms</td><td><span class="status amber">Running</span></td></tr>
+            <tr><td>run_089</td><td>Guild Long Context BF16</td><td>GB200 NVL72 Rack</td><td>109 ms</td><td><span class="status green">Completed</span></td></tr>
+            <tr><td>run_091</td><td>Guild Reasoning INT8</td><td>MI300X Red Team</td><td>132 ms</td><td><span class="status red">Failed</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </body>
+</html>

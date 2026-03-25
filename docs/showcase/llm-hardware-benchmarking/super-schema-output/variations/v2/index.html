@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Variation v2</title>
+    <style>
+      body { margin: 0; font-family: Georgia, serif; background: #f7f2e8; color: #241f19; }
+      .page { padding: 1.5rem; display: grid; gap: 1rem; }
+      .hero, .content { display: grid; gap: 1rem; grid-template-columns: 0.7fr 1.3fr; }
+      .card { background: rgba(255,255,255,0.85); border: 1px solid rgba(36,31,25,0.08); border-radius: 1.5rem; padding: 1.1rem; box-shadow: 0 16px 42px rgba(36,31,25,0.08); }
+      .eyebrow { font-family: "Trebuchet MS", sans-serif; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.18em; color: #0f766e; }
+      h1, h2, h3 { margin: 0.2rem 0 0.8rem; }
+      .timeline { display: grid; gap: 0.9rem; }
+      .note { border-left: 3px solid #0f766e; padding-left: 0.85rem; }
+      .comparison { display: grid; gap: 0.75rem; }
+      .comparison article { padding: 0.85rem; border-radius: 1rem; background: #fffaf3; }
+      @media (max-width: 900px) { .hero, .content { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <section class="hero">
+        <article class="card">
+          <p class="eyebrow">Variation v2</p>
+          <h1>Research notebook for benchmark reasoning</h1>
+          <p>Turn every mutation into a replayable ledger entry. Analysts step through experiment context instead of staring at KPI tiles.</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Schema stance</p>
+          <h2>Immutable event stream</h2>
+          <p>Runs, score changes, reviewer comments, and alert state changes live as append-only records with derived read models on top.</p>
+        </article>
+      </section>
+      <section class="content">
+        <article class="card">
+          <p class="eyebrow">Experiment log</p>
+          <div class="timeline">
+            <div class="note"><strong>08:15</strong><br />Guild Long Context BF16 promoted to the memory relay gauntlet.</div>
+            <div class="note"><strong>09:05</strong><br />Hallucination rate exceeded the red-team threshold on run_091.</div>
+            <div class="note"><strong>10:20</strong><br />Champion Ultra INT8 matched frontier quality with lower cost.</div>
+            <div class="note"><strong>11:40</strong><br />Reviewer approved the grounded-answer trace bundle.</div>
+          </div>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Analyst compare</p>
+          <h2>Notebook cards</h2>
+          <div class="comparison">
+            <article><strong>Champion Ultra FP16</strong><br />High confidence reasoning, moderate throughput, expensive but stable.</article>
+            <article><strong>OpenWeights Code FP8</strong><br />Best debugger turnaround, cost sits on the upper edge.</article>
+            <article><strong>Guild Long Context BF16</strong><br />Strong memory relay, still misses some citation-heavy prompts.</article>
+          </div>
+        </article>
+      </section>
+    </div>
+  </body>
+</html>

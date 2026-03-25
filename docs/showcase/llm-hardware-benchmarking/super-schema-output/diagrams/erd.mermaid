@@ -1,0 +1,105 @@
+erDiagram
+    organizations ||--o{ users : employs
+    organizations ||--o{ workspaces : owns
+    organizations ||--o{ model_families : curates
+    organizations ||--o{ benchmark_suites : authors
+    workspaces ||--o{ workspace_members : grants
+    users ||--o{ workspace_members : joins
+    workspaces ||--o{ dashboards : contains
+    dashboards ||--o{ dashboard_widgets : arranges
+    saved_views ||--o{ dashboard_widgets : powers
+    workspaces ||--o{ saved_views : stores
+    users ||--o{ saved_views : owns
+    dashboards ||--o{ alerts : drives
+    workspaces ||--o{ alerts : scopes
+    workspaces ||--o{ audit_log : records
+    users ||--o{ audit_log : triggers
+    model_families ||--o{ model_variants : ships
+    benchmark_suites ||--o{ benchmark_cases : contains
+    datasets ||--o{ benchmark_cases : grounds
+    benchmark_suites ||--o{ quality_metrics : defines
+    accelerator_vendors ||--o{ accelerator_skus : sells
+    accelerator_skus ||--o{ hardware_configs : anchors
+    regions ||--o{ hardware_configs : hosts
+    workspaces ||--o{ hardware_configs : reuses
+    workspaces ||--o{ software_stacks : versions
+    software_stacks ||--o{ runtime_profiles : powers
+    workspaces ||--o{ runtime_profiles : scopes
+    workspaces ||--o{ experiment_batches : orchestrates
+    users ||--o{ experiment_batches : launches
+    experiment_batches ||--o{ inference_runs : groups
+    workspaces ||--o{ inference_runs : owns
+    users ||--o{ inference_runs : initiates
+    model_variants ||--o{ inference_runs : benchmarks
+    benchmark_cases ||--o{ inference_runs : evaluates
+    hardware_configs ||--o{ inference_runs : executes
+    runtime_profiles ||--o{ inference_runs : tunes
+    regions ||--o{ inference_runs : places
+    inference_runs ||--o{ run_accelerators : allocates
+    accelerator_skus ||--o{ run_accelerators : fills
+    inference_runs ||--o{ run_measurements : emits
+    inference_runs ||--o{ run_quality_scores : scores
+    quality_metrics ||--o{ run_quality_scores : grades
+    inference_runs ||--o{ artifacts : stores
+    workspaces ||--o{ tags : organizes
+    tags ||--o{ run_tags : labels
+    inference_runs ||--o{ run_tags : receives
+    users ||--o{ run_tags : applies
+
+    organizations {
+      text organization_id PK
+      text slug UK
+      text name
+      text organization_type
+    }
+    workspaces {
+      text workspace_id PK
+      text organization_id FK
+      text owner_user_id FK
+      text slug UK
+    }
+    model_variants {
+      text model_variant_id PK
+      text model_family_id FK
+      text benchmark_label
+      integer parameter_count_billions
+    }
+    accelerator_skus {
+      text accelerator_sku_id PK
+      text accelerator_vendor_id FK
+      text display_name
+      integer memory_gb
+    }
+    inference_runs {
+      text inference_run_id PK
+      text experiment_batch_id FK
+      text model_variant_id FK
+      text benchmark_case_id FK
+      text hardware_config_id FK
+      text runtime_profile_id FK
+      text primary_region_id FK
+      text run_status
+    }
+    run_measurements {
+      text run_measurement_id PK
+      text inference_run_id FK
+      text metric_name
+      real p95_value
+    }
+    run_quality_scores {
+      text run_quality_score_id PK
+      text inference_run_id FK
+      text quality_metric_id FK
+      real normalized_score
+    }
+    dashboard_widgets {
+      text dashboard_widget_id PK
+      text dashboard_id FK
+      text saved_view_id FK
+      text metric_source
+    }
+
+%% Domain legend:
+%% Platform = organizations, users, workspaces, workspace_members, dashboards, dashboard_widgets, saved_views, alerts, audit_log
+%% Catalog = model_families, model_variants, datasets, benchmark_suites, benchmark_cases, quality_metrics, accelerator_vendors, accelerator_skus, regions, hardware_configs, software_stacks, runtime_profiles
+%% Execution = experiment_batches, inference_runs, run_accelerators, run_measurements, run_quality_scores, artifacts, tags, run_tags

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Variation Comparison</title>
+    <style>
+      body { margin: 0; font-family: "Trebuchet MS", sans-serif; background: #efe6d8; color: #1f1b16; }
+      .page { width: min(1500px, calc(100% - 2rem)); margin: 0 auto; padding: 1.5rem 0 2rem; }
+      h1 { font-family: Georgia, serif; font-size: clamp(2.2rem, 4vw, 3.8rem); margin-bottom: 0.5rem; }
+      p { color: #5a5750; line-height: 1.7; }
+      .grid { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); margin-top: 1.5rem; }
+      .card { background: rgba(255,255,255,0.9); border-radius: 1.7rem; border: 1px solid rgba(31,27,22,0.08); overflow: hidden; box-shadow: 0 22px 50px rgba(31,27,22,0.1); }
+      .card header { padding: 1rem 1rem 0; }
+      iframe { width: 100%; height: 720px; border: 0; display: block; }
+      @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>Variation comparison</h1>
+      <p>
+        `super-schema` should help users compare architecture and product direction, not just repaint one interface.
+        These three variations deliberately optimize for different buyers and workflow styles.
+      </p>
+      <div class="grid">
+        <section class="card">
+          <header><strong>v1 · operator wall</strong></header>
+          <iframe src="./v1/index.html" title="Variation 1"></iframe>
+        </section>
+        <section class="card">
+          <header><strong>v2 · research notebook</strong></header>
+          <iframe src="./v2/index.html" title="Variation 2"></iframe>
+        </section>
+        <section class="card">
+          <header><strong>v3 · executive cockpit</strong></header>
+          <iframe src="./v3/index.html" title="Variation 3"></iframe>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
