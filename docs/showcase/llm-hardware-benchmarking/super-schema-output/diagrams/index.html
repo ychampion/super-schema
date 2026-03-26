@@ -1,10 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LLM Benchmarking Diagrams</title>
     <link rel="icon" href="../../../../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../../../assets/site.css?v=20260326-1" />
     <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
     <script>
       window.addEventListener("DOMContentLoaded", async () => {
@@ -22,66 +23,88 @@
         ]);
       });
     </script>
-    <style>
-      body {
-        margin: 0;
-        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-        background: #f5f0e8;
-        color: #1d1b18;
-      }
-
-      .page {
-        width: min(1200px, calc(100% - 2rem));
-        margin: 0 auto;
-        padding: 2rem 0 3rem;
-      }
-
-      .card {
-        margin-top: 1.5rem;
-        padding: 1.4rem;
-        border-radius: 1.4rem;
-        background: rgba(255, 255, 255, 0.85);
-        box-shadow: 0 24px 60px rgba(29, 27, 24, 0.12);
-      }
-
-      .legend {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-        margin-top: 1rem;
-      }
-
-      .legend span {
-        padding: 0.6rem 0.9rem;
-        border-radius: 999px;
-        font-size: 0.9rem;
-      }
-
-      .platform { background: rgba(15, 118, 110, 0.14); }
-      .catalog { background: rgba(164, 81, 30, 0.14); }
-      .execution { background: rgba(25, 26, 29, 0.12); }
-    </style>
   </head>
   <body>
-    <div class="page">
-      <h1>LLM hardware benchmarking diagrams</h1>
-      <p>
-        The ERD stays normalized while the flow diagram focuses on operator-facing
-        movement through the product.
-      </p>
-      <div class="legend">
-        <span class="platform">Platform and governance</span>
-        <span class="catalog">Reference and catalog entities</span>
-        <span class="execution">Execution, telemetry, and scoring</span>
-      </div>
-      <section class="card">
-        <h2>Entity relationship diagram</h2>
-        <div id="erd"></div>
-      </section>
-      <section class="card">
-        <h2>Key user flows</h2>
-        <div id="flows"></div>
-      </section>
+    <div class="site-shell">
+      <header class="masthead">
+        <a class="wordmark" href="../../index.html">
+          <span class="wordmark-mark">SS</span>
+          <span class="wordmark-copy">
+            <strong>super-schema</strong>
+            <span>diagram renderer</span>
+          </span>
+        </a>
+        <nav class="site-nav">
+          <a class="nav-link" href="../ui/index.html">Prototype</a>
+          <a class="nav-link" href="../variations/comparison.html"
+            >Variations</a
+          >
+          <a class="nav-link nav-link--accent" href="../../index.html"
+            >Showcase Brief</a
+          >
+        </nav>
+      </header>
+
+      <main>
+        <section class="page-header">
+          <div class="crumbs">
+            <a href="../../index.html">showcase</a>
+            <span>/</span>
+            <strong>diagrams</strong>
+          </div>
+        </section>
+
+        <section class="hero-grid">
+          <div class="hero-copy">
+            <span class="page-kicker">Mermaid overview</span>
+            <h1 class="display-title">
+              Schema structure and operator flow, rendered live.
+            </h1>
+            <p class="lede">
+              The ERD stays normalized and domain-colored while the flowchart
+              focuses on how an operator moves through benchmark execution,
+              triage, comparison, and reporting.
+            </p>
+            <div class="action-row">
+              <a class="button-link button-link--signal" href="./erd.mermaid"
+                >Open ERD source</a
+              >
+              <a class="button-link button-link--ghost" href="./flows.mermaid"
+                >Open flow source</a
+              >
+            </div>
+          </div>
+          <aside class="hero-rail">
+            <section class="rail-block">
+              <p class="eyebrow">Legend</p>
+              <div class="legend-row">
+                <span class="legend-chip legend-chip--platform"
+                  >Platform and governance</span
+                >
+                <span class="legend-chip legend-chip--catalog"
+                  >Reference and catalog</span
+                >
+                <span class="legend-chip legend-chip--execution"
+                  >Execution and scoring</span
+                >
+              </div>
+            </section>
+          </aside>
+        </section>
+
+        <section class="section-frame diagram-grid">
+          <article class="diagram-card">
+            <p class="eyebrow">Diagram 01</p>
+            <h3>Entity relationship diagram</h3>
+            <div id="erd"></div>
+          </article>
+          <article class="diagram-card">
+            <p class="eyebrow">Diagram 02</p>
+            <h3>Key user flows</h3>
+            <div id="flows"></div>
+          </article>
+        </section>
+      </main>
     </div>
   </body>
 </html>

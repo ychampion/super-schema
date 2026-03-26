@@ -1,42 +1,121 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Variation Comparison</title>
-    <style>
-      body { margin: 0; font-family: "Trebuchet MS", sans-serif; background: #efe6d8; color: #1f1b16; }
-      .page { width: min(1500px, calc(100% - 2rem)); margin: 0 auto; padding: 1.5rem 0 2rem; }
-      h1 { font-family: Georgia, serif; font-size: clamp(2.2rem, 4vw, 3.8rem); margin-bottom: 0.5rem; }
-      p { color: #5a5750; line-height: 1.7; }
-      .grid { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); margin-top: 1.5rem; }
-      .card { background: rgba(255,255,255,0.9); border-radius: 1.7rem; border: 1px solid rgba(31,27,22,0.08); overflow: hidden; box-shadow: 0 22px 50px rgba(31,27,22,0.1); }
-      .card header { padding: 1rem 1rem 0; }
-      iframe { width: 100%; height: 720px; border: 0; display: block; }
-      @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
-    </style>
+    <link rel="icon" href="../../../../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../../../assets/site.css?v=20260326-1" />
   </head>
   <body>
-    <div class="page">
-      <h1>Variation comparison</h1>
-      <p>
-        `super-schema` should help users compare architecture and product direction, not just repaint one interface.
-        These three variations deliberately optimize for different buyers and workflow styles.
-      </p>
-      <div class="grid">
-        <section class="card">
-          <header><strong>v1 · operator wall</strong></header>
-          <iframe src="./v1/index.html" title="Variation 1"></iframe>
+    <div class="site-shell">
+      <header class="masthead">
+        <a class="wordmark" href="../../index.html">
+          <span class="wordmark-mark">SS</span>
+          <span class="wordmark-copy">
+            <strong>super-schema</strong>
+            <span>variation comparison</span>
+          </span>
+        </a>
+        <nav class="site-nav">
+          <a class="nav-link" href="../ui/index.html">Prototype</a>
+          <a class="nav-link" href="../diagrams/index.html">Diagrams</a>
+          <a class="nav-link nav-link--accent" href="../../index.html"
+            >Showcase Brief</a
+          >
+        </nav>
+      </header>
+
+      <main>
+        <section class="page-header">
+          <div class="crumbs">
+            <a href="../../index.html">showcase</a>
+            <span>/</span>
+            <strong>variations</strong>
+          </div>
         </section>
-        <section class="card">
-          <header><strong>v2 · research notebook</strong></header>
-          <iframe src="./v2/index.html" title="Variation 2"></iframe>
+
+        <section class="hero-grid">
+          <div class="hero-copy">
+            <span class="page-kicker">Three product bets</span>
+            <h1 class="display-title">
+              Compare the same schema through three different product lenses.
+            </h1>
+            <p class="lede">
+              The point of variations is not palette swapping. Each version
+              pushes the platform toward a different buyer, workflow, and
+              normalization strategy so the user can decide what to build next.
+            </p>
+          </div>
+          <aside class="hero-rail">
+            <section class="rail-block">
+              <p class="eyebrow">What changes</p>
+              <ul class="rail-list">
+                <li>
+                  <strong>v1.</strong> Operations-first wall optimized for queue
+                  triage and incident response.
+                </li>
+                <li>
+                  <strong>v2.</strong> Research notebook optimized for event
+                  history and experiment reasoning.
+                </li>
+                <li>
+                  <strong>v3.</strong> Executive cockpit optimized for product
+                  packaging, margin, and expansion.
+                </li>
+              </ul>
+            </section>
+          </aside>
         </section>
-        <section class="card">
-          <header><strong>v3 · executive cockpit</strong></header>
-          <iframe src="./v3/index.html" title="Variation 3"></iframe>
+
+        <section class="section-frame comparison-grid">
+          <article class="comparison-card">
+            <p class="eyebrow">Variation v1</p>
+            <h3>Operator wall</h3>
+            <p>
+              Heavy rollups, live queue visibility, and bold alarm states for
+              infra teams.
+            </p>
+            <div class="iframe-stage">
+              <iframe
+                class="comparison-frame"
+                src="./v1/index.html"
+                title="Variation 1"
+              ></iframe>
+            </div>
+          </article>
+          <article class="comparison-card">
+            <p class="eyebrow">Variation v2</p>
+            <h3>Research notebook</h3>
+            <p>
+              Event-led reasoning, trace annotations, and an experiment journal
+              surface.
+            </p>
+            <div class="iframe-stage">
+              <iframe
+                class="comparison-frame"
+                src="./v2/index.html"
+                title="Variation 2"
+              ></iframe>
+            </div>
+          </article>
+          <article class="comparison-card">
+            <p class="eyebrow">Variation v3</p>
+            <h3>Executive cockpit</h3>
+            <p>
+              Customer and margin framing around the same benchmark telemetry
+              core.
+            </p>
+            <div class="iframe-stage">
+              <iframe
+                class="comparison-frame"
+                src="./v3/index.html"
+                title="Variation 3"
+              ></iframe>
+            </div>
+          </article>
         </section>
-      </div>
+      </main>
     </div>
   </body>
 </html>

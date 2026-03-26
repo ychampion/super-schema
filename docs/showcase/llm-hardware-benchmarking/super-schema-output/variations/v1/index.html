@@ -1,59 +1,293 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Variation v1</title>
     <style>
-      body { margin: 0; font-family: "Trebuchet MS", sans-serif; background: #07131a; color: #e7fff9; }
-      .page { padding: 1.5rem; display: grid; gap: 1rem; }
-      .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1rem; }
-      .card { background: rgba(9, 28, 32, 0.88); border: 1px solid rgba(105, 213, 196, 0.18); border-radius: 1.4rem; padding: 1rem; box-shadow: 0 18px 40px rgba(0,0,0,0.35); }
-      .eyebrow { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: #69d5c4; }
-      h1, h2 { margin: 0.2rem 0 0.8rem; font-family: Georgia, serif; }
-      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-      .kpis strong { display: block; font-size: 2rem; }
-      table { width: 100%; border-collapse: collapse; }
-      th, td { padding: 0.75rem; border-bottom: 1px solid rgba(105, 213, 196, 0.12); text-align: left; }
-      .status { border-radius: 999px; padding: 0.3rem 0.65rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
-      .green { background: rgba(22,163,74,0.16); color: #93f3a5; }
-      .amber { background: rgba(202,138,4,0.16); color: #facc15; }
-      .red { background: rgba(220,38,38,0.16); color: #fca5a5; }
-      @media (max-width: 900px) { .hero, .kpis { grid-template-columns: 1fr; } }
+      :root {
+        --bg: #06111a;
+        --bg-2: #0b1724;
+        --panel: rgba(10, 24, 36, 0.88);
+        --line: rgba(96, 235, 214, 0.18);
+        --text: #e9fff8;
+        --soft: #8ab8bf;
+        --signal: #62efd6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(98, 239, 214, 0.08),
+            transparent 24%
+          ),
+          linear-gradient(90deg, rgba(98, 239, 214, 0.06) 1px, transparent 1px),
+          linear-gradient(rgba(98, 239, 214, 0.06) 1px, transparent 1px),
+          linear-gradient(180deg, var(--bg), var(--bg-2));
+        background-size:
+          auto,
+          26px 26px,
+          26px 26px,
+          auto;
+        color: var(--text);
+        font-family: "Aptos", "Segoe UI", sans-serif;
+      }
+      .page {
+        padding: 18px;
+        display: grid;
+        gap: 16px;
+      }
+      .hero,
+      .kpis,
+      .main {
+        display: grid;
+        gap: 16px;
+      }
+      .hero {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+      .main {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--panel);
+        padding: 18px;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.34);
+      }
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--signal);
+        font:
+          700 0.72rem/1.4 Consolas,
+          monospace;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      h1,
+      h2 {
+        margin: 0;
+        font-family: Georgia, serif;
+        letter-spacing: -0.04em;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 5vw, 4rem);
+        line-height: 0.92;
+        max-width: 10ch;
+      }
+      p,
+      li,
+      td,
+      th {
+        color: var(--soft);
+        line-height: 1.68;
+      }
+      .kpis {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .kpi strong {
+        display: block;
+        color: var(--text);
+        font-size: 2rem;
+        margin: 6px 0;
+      }
+      .status-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .status-strip span,
+      .queue-state {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: 0 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        font:
+          700 0.7rem/1 Consolas,
+          monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(98, 239, 214, 0.1);
+        text-align: left;
+      }
+      th {
+        font:
+          700 0.7rem/1.4 Consolas,
+          monospace;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .queue-state--green {
+        color: #7ff0a6;
+        background: rgba(34, 197, 94, 0.12);
+      }
+      .queue-state--amber {
+        color: #ffd463;
+        background: rgba(250, 204, 21, 0.12);
+      }
+      .queue-state--red {
+        color: #ff9b9b;
+        background: rgba(248, 113, 113, 0.12);
+      }
+      .board-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+      }
+      .board-list li {
+        padding-top: 10px;
+        border-top: 1px solid rgba(98, 239, 214, 0.1);
+      }
+      .board-list li:first-child {
+        padding-top: 0;
+        border-top: 0;
+      }
+      @media (max-width: 900px) {
+        .hero,
+        .main,
+        .kpis {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
   </head>
   <body>
     <div class="page">
       <section class="hero">
-        <article class="card">
+        <article class="panel">
           <p class="eyebrow">Variation v1</p>
-          <h1>Operator wall for benchmark triage</h1>
-          <p>Pre-rolled marts feed live status boards, so ops can react without opening model details first.</p>
+          <h1>Operator wall for benchmark triage.</h1>
+          <p>
+            Lean into denormalized scoreboards, live queue visibility, and sharp
+            alert thresholds. This version optimizes for the person who has to
+            decide which run needs attention right now.
+          </p>
+          <div class="status-strip">
+            <span>Queue saturated</span>
+            <span>Hallucination watch</span>
+            <span>Latency breach</span>
+          </div>
         </article>
-        <article class="card">
+        <article class="panel">
           <p class="eyebrow">Schema stance</p>
-          <h2>Heavy rollups</h2>
-          <p>Push quality, cost, and latency into denormalized scorecards optimized for dashboards and alert thresholds.</p>
+          <h2>Rollups first</h2>
+          <p>
+            Push quality, spend, and latency into materialized scorecards so ops
+            can work from threshold-ready views instead of hand-assembling
+            reports.
+          </p>
         </article>
       </section>
+
       <section class="kpis">
-        <article class="card"><span class="eyebrow">Runs online</span><strong>118</strong>7 queued into live compare.</article>
-        <article class="card"><span class="eyebrow">Critical alerts</span><strong>4</strong>Latency and hallucination spikes need review.</article>
-        <article class="card"><span class="eyebrow">Best cluster</span><strong>H200 x8</strong>Best frontier balance this morning.</article>
-        <article class="card"><span class="eyebrow">Budget winner</span><strong>L40S x4</strong>Strong spend/throughput ratio.</article>
+        <article class="panel kpi">
+          <span class="eyebrow">Runs online</span><strong>118</strong>7 runs are
+          still active across the frontier fleet.
+        </article>
+        <article class="panel kpi">
+          <span class="eyebrow">Critical alerts</span><strong>4</strong>Two
+          quality drifts and two spend breaches need review.
+        </article>
+        <article class="panel kpi">
+          <span class="eyebrow">Best cluster</span><strong>H200 x8</strong>Best
+          frontier balance this morning.
+        </article>
+        <article class="panel kpi">
+          <span class="eyebrow">Budget winner</span
+          ><strong>L40S x4</strong>Strong spend-to-throughput ratio.
+        </article>
       </section>
-      <section class="card">
-        <p class="eyebrow">Fleet queue</p>
-        <h2>Active and recent runs</h2>
-        <table>
-          <thead><tr><th>Run</th><th>Model</th><th>Hardware</th><th>Latency p95</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td>run_071</td><td>Champion Ultra INT8</td><td>Frontier B200 x8</td><td>61 ms</td><td><span class="status green">Completed</span></td></tr>
-            <tr><td>run_083</td><td>OpenWeights Code FP8</td><td>Frontier H200 x8</td><td>74 ms</td><td><span class="status amber">Running</span></td></tr>
-            <tr><td>run_089</td><td>Guild Long Context BF16</td><td>GB200 NVL72 Rack</td><td>109 ms</td><td><span class="status green">Completed</span></td></tr>
-            <tr><td>run_091</td><td>Guild Reasoning INT8</td><td>MI300X Red Team</td><td>132 ms</td><td><span class="status red">Failed</span></td></tr>
-          </tbody>
-        </table>
+
+      <section class="main">
+        <article class="panel">
+          <p class="eyebrow">Live queue</p>
+          <h2>Recent and active runs</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Run</th>
+                <th>Model</th>
+                <th>Hardware</th>
+                <th>Latency p95</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>run_071</td>
+                <td>Champion Ultra INT8</td>
+                <td>Frontier B200 x8</td>
+                <td>61 ms</td>
+                <td>
+                  <span class="queue-state queue-state--green">Completed</span>
+                </td>
+              </tr>
+              <tr>
+                <td>run_083</td>
+                <td>OpenWeights Code FP8</td>
+                <td>Frontier H200 x8</td>
+                <td>74 ms</td>
+                <td>
+                  <span class="queue-state queue-state--amber">Running</span>
+                </td>
+              </tr>
+              <tr>
+                <td>run_089</td>
+                <td>Guild Long Context BF16</td>
+                <td>GB200 NVL72 Rack</td>
+                <td>109 ms</td>
+                <td>
+                  <span class="queue-state queue-state--green">Completed</span>
+                </td>
+              </tr>
+              <tr>
+                <td>run_091</td>
+                <td>Guild Reasoning INT8</td>
+                <td>MI300X Red Team</td>
+                <td>132 ms</td>
+                <td>
+                  <span class="queue-state queue-state--red">Failed</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="panel">
+          <p class="eyebrow">Ops directives</p>
+          <h2>What the operator sees</h2>
+          <ul class="board-list">
+            <li>
+              Which clusters are slipping past the latency budget fastest.
+            </li>
+            <li>
+              Which benchmark suites are driving the alert count for each
+              provider.
+            </li>
+            <li>
+              Which experiments can be demoted before they burn the day’s
+              budget.
+            </li>
+          </ul>
+        </article>
       </section>
     </div>
   </body>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>super-schema Command Reference</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assets/site.css?v=20260326-1" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="masthead">
+        <a class="wordmark" href="./index.html">
+          <span class="wordmark-mark">SS</span>
+          <span class="wordmark-copy">
+            <strong>super-schema</strong>
+            <span>command contract</span>
+          </span>
+        </a>
+        <nav class="site-nav">
+          <a class="nav-link" href="./index.html">Docs Home</a>
+          <a
+            class="nav-link"
+            href="https://github.com/ychampion/super-schema/blob/main/prompts/super-schema-system-prompt.md"
+            >Canonical Prompt</a
+          >
+          <a
+            class="nav-link nav-link--accent"
+            href="./showcase/llm-hardware-benchmarking/index.html"
+            >Showcase</a
+          >
+        </nav>
+      </header>
+
+      <main>
+        <section class="page-header">
+          <div class="crumbs">
+            <a href="./index.html">super-schema</a>
+            <span>/</span>
+            <strong>command reference</strong>
+          </div>
+        </section>
+
+        <section class="hero-grid">
+          <div class="hero-copy">
+            <span class="page-kicker">Canonical grammar</span>
+            <h1 class="display-title">The public command contract.</h1>
+            <p class="lede">
+              Every adapter points back to this grammar. Names, flags, follow-up
+              commands, quality gates, and GitHub automation behavior stay
+              identical regardless of the coding environment.
+            </p>
+            <div class="command-slab">
+              <span class="command-label">Primary command</span>
+              <pre>
+/super-schema "&lt;description&gt;" [--variations N] [--db postgres|sqlite|mysql] [--ui tailwind|shadcn|plain] [--github user/repo] [--no-seed] [--iterate]</pre
+              >
+            </div>
+          </div>
+          <aside class="hero-rail">
+            <section class="rail-block">
+              <p class="eyebrow">Decision policy</p>
+              <ul class="rail-list">
+                <li>
+                  Ask one clarifying question only if a missing assumption would
+                  materially break the prototype.
+                </li>
+                <li>
+                  If the user does not answer, proceed with a clearly stated
+                  default.
+                </li>
+                <li>
+                  Optimize the first pass for runnable value, then refine
+                  through follow-up commands.
+                </li>
+              </ul>
+            </section>
+            <section class="rail-block">
+              <p class="eyebrow">Quality gates</p>
+              <ul class="rail-list">
+                <li>No dangling foreign keys or orphan tables.</li>
+                <li>Field-purpose comments everywhere.</li>
+                <li>Diagrams must render in GitHub and the browser.</li>
+                <li>The result must stay modular and production-shaped.</li>
+              </ul>
+            </section>
+          </aside>
+        </section>
+
+        <section class="section-frame command-grid">
+          <article class="frame-card">
+            <p class="eyebrow">Flags</p>
+            <h2>What the runtime can vary.</h2>
+            <table class="flag-table">
+              <thead>
+                <tr>
+                  <th>Flag</th>
+                  <th>Purpose</th>
+                  <th>Default</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>--variations N</code></td>
+                  <td>
+                    Generate <code>N</code> alternative schema and UI
+                    approaches.
+                  </td>
+                  <td><code>3</code></td>
+                </tr>
+                <tr>
+                  <td><code>--db postgres|sqlite|mysql</code></td>
+                  <td>Choose the target database dialect.</td>
+                  <td><code>sqlite</code></td>
+                </tr>
+                <tr>
+                  <td><code>--ui tailwind|shadcn|plain</code></td>
+                  <td>
+                    Choose the UI dependency profile and styling approach.
+                  </td>
+                  <td><code>tailwind</code></td>
+                </tr>
+                <tr>
+                  <td><code>--github user/repo</code></td>
+                  <td>
+                    Create or push the generated output to GitHub when
+                    credentials exist.
+                  </td>
+                  <td>disabled</td>
+                </tr>
+                <tr>
+                  <td><code>--no-seed</code></td>
+                  <td>Skip example data generation.</td>
+                  <td>seed enabled</td>
+                </tr>
+                <tr>
+                  <td><code>--iterate</code></td>
+                  <td>Keep the first pass active for immediate refinement.</td>
+                  <td>disabled</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+          <article class="frame-card">
+            <p class="eyebrow">Follow-up commands</p>
+            <h2>How the same thread keeps working.</h2>
+            <div class="command-slab">
+              <span class="command-label">Refinement grammar</span>
+              <pre>
+/super-schema iterate "&lt;change&gt;"
+/super-schema regenerate-ui "&lt;style&gt;"
+/super-schema add-variation "&lt;approach&gt;"
+/super-schema export &lt;framework&gt;</pre
+              >
+            </div>
+          </article>
+        </section>
+
+        <section class="section-frame showcase-grid">
+          <article class="resource-card">
+            <p class="eyebrow">Expected first pass</p>
+            <h3>Minimum output bar</h3>
+            <ul class="resource-list">
+              <li>A domain map.</li>
+              <li>15-30+ entities.</li>
+              <li>100-200+ fields.</li>
+              <li>20-40 relationships.</li>
+              <li>Mermaid ERD and flow diagrams.</li>
+              <li>Interactive browser UI and 3+ variations.</li>
+            </ul>
+          </article>
+          <article class="resource-card">
+            <p class="eyebrow">GitHub automation</p>
+            <h3>Behavior when credentials are available</h3>
+            <ul class="resource-list">
+              <li>
+                Initialize git and create the target repository or use the
+                provided one.
+              </li>
+              <li>
+                Commit with meaningful messages describing the generated
+                artifacts.
+              </li>
+              <li>Push to the remote and return the public repository URL.</li>
+              <li>
+                If no token exists, emit exact local commands so the user can
+                publish without guesswork.
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="section-frame showcase-grid">
+          <article class="note-card">
+            <p class="eyebrow">Example invocation</p>
+            <div class="command-slab">
+              <span class="command-label">Benchmarking</span>
+              <code
+                >/super-schema "LLM hardware benchmarking platform with models,
+                accelerators, benchmarks, hardware configs, inference runs,
+                quality scores, and user dashboards"</code
+              >
+            </div>
+          </article>
+          <article class="note-card">
+            <p class="eyebrow">Example invocation</p>
+            <div class="command-slab">
+              <span class="command-label">Finance</span>
+              <code
+                >/super-schema "Personal finance tracker with accounts,
+                transactions, categories, budgets, recurring bills, and
+                investment portfolio" --variations 5 --db postgres</code
+              >
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Canonical prompt behavior for every adapter</span>
+        <span
+          ><a
+            href="https://github.com/ychampion/super-schema/blob/main/docs/command-reference.md"
+            >Markdown source</a
+          ></span
+        >
+      </footer>
+    </div>
+  </body>
+</html>

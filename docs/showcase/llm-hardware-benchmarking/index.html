@@ -1,54 +1,259 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LLM Hardware Benchmarking Showcase</title>
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
-    <style>
-      body { margin: 0; font-family: "Trebuchet MS", sans-serif; background: #f4eadb; color: #1d1b18; }
-      .page { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; padding: 2rem 0 3rem; }
-      .card { background: rgba(255,255,255,0.86); border-radius: 1.8rem; border: 1px solid rgba(29,27,24,0.08); padding: 1.4rem; box-shadow: 0 22px 58px rgba(29,27,24,0.1); }
-      .grid { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); margin-top: 1rem; }
-      .eyebrow { font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: #0f766e; }
-      h1, h2 { font-family: Georgia, serif; margin: 0.2rem 0 0.8rem; }
-      p, li { line-height: 1.75; color: #5a5750; }
-      .button { display: inline-flex; align-items: center; justify-content: center; padding: 0.85rem 1.1rem; border-radius: 999px; text-decoration: none; border: 1px solid rgba(29,27,24,0.12); margin-right: 0.75rem; }
-      .button.primary { background: #0f766e; color: white; border-color: #0f766e; }
-      @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-    </style>
+    <link rel="stylesheet" href="../../assets/site.css?v=20260326-1" />
   </head>
   <body>
-    <div class="page">
-      <section class="card">
-        <p class="eyebrow">Published example</p>
-        <h1>LLM hardware benchmarking platform</h1>
-        <p>
-          This showcase proves the `super-schema` promise with a non-trivial domain: model catalogs, accelerator fleets,
-          benchmark suites, inference telemetry, quality scoring, dashboards, alerts, and audit history.
-        </p>
-        <a class="button primary" href="./super-schema-output/ui/index.html">Open prototype</a>
-        <a class="button" href="./super-schema-output/diagrams/index.html">Open diagrams</a>
-        <a class="button" href="./super-schema-output/variations/comparison.html">Compare variations</a>
-      </section>
+    <div class="site-shell">
+      <header class="masthead">
+        <a class="wordmark" href="../../index.html">
+          <span class="wordmark-mark">SS</span>
+          <span class="wordmark-copy">
+            <strong>super-schema</strong>
+            <span>first public showcase</span>
+          </span>
+        </a>
+        <nav class="site-nav">
+          <a class="nav-link" href="../../index.html">Docs Home</a>
+          <a class="nav-link" href="../../command-reference.html"
+            >Command Reference</a
+          >
+          <a
+            class="nav-link nav-link--accent"
+            href="./super-schema-output/ui/index.html"
+            >Open Prototype</a
+          >
+        </nav>
+      </header>
 
-      <section class="grid">
-        <article class="card">
-          <p class="eyebrow">Schema</p>
-          <h2>29 tables + views</h2>
-          <p>Normalized SQL is split across platform, catalog, execution, and analytics layers with comments on every field.</p>
-        </article>
-        <article class="card">
-          <p class="eyebrow">UI</p>
-          <h2>Interactive and editable</h2>
-          <p>The prototype includes CRUD flows, search, filters, charts, dark mode, and a variation preview frame.</p>
-        </article>
-        <article class="card">
-          <p class="eyebrow">Variations</p>
-          <h2>Three different bets</h2>
-          <p>Operator wall, research notebook, and executive cockpit variants show how the same idea can turn into very different products.</p>
-        </article>
-      </section>
+      <main>
+        <section class="page-header">
+          <div class="crumbs">
+            <a href="../../index.html">super-schema</a>
+            <span>/</span>
+            <strong>showcase</strong>
+          </div>
+        </section>
+
+        <section class="hero-grid">
+          <div class="hero-copy">
+            <span class="page-kicker"
+              >Published example · SQLite + Tailwind + vanilla JS</span
+            >
+            <h1 class="display-title">LLM hardware benchmarking platform</h1>
+            <p class="lede">
+              This is the canonical public proof of the workflow. The prompt
+              becomes a non-trivial system: model catalogs, accelerator fleets,
+              benchmark suites, inference runs, scorecards, alerts, dashboards,
+              and governance surfaces.
+            </p>
+            <div class="action-row">
+              <a
+                class="button-link button-link--signal"
+                href="./super-schema-output/ui/index.html"
+                >Open live prototype</a
+              >
+              <a
+                class="button-link button-link--solid"
+                href="./super-schema-output/diagrams/index.html"
+                >Open diagrams</a
+              >
+              <a
+                class="button-link button-link--ghost"
+                href="./super-schema-output/variations/comparison.html"
+                >Compare variations</a
+              >
+              <a
+                class="button-link button-link--ghost"
+                href="https://github.com/ychampion/super-schema/blob/main/docs/showcase/llm-hardware-benchmarking/README.md"
+                >Read brief on GitHub</a
+              >
+            </div>
+          </div>
+          <aside class="hero-rail">
+            <section class="rail-block">
+              <p class="eyebrow">Showcase shape</p>
+              <ul class="rail-list">
+                <li>
+                  29 tables and views across platform, catalog, execution, and
+                  analytics layers.
+                </li>
+                <li>
+                  100+ field-purpose comments and realistic seed data for a
+                  meaningful first run.
+                </li>
+                <li>
+                  An editable dashboard with search, filters, charts, dark mode,
+                  and variation preview.
+                </li>
+                <li>
+                  Three materially different product directions stored as
+                  isolated variations.
+                </li>
+              </ul>
+            </section>
+            <section class="rail-block">
+              <p class="eyebrow">Why this domain</p>
+              <ul class="rail-list">
+                <li>
+                  It is complex enough to test relationships, metrics, alerts,
+                  and governance in one model.
+                </li>
+                <li>
+                  It proves that the generated artifact can serve operators,
+                  researchers, and executives at once.
+                </li>
+              </ul>
+            </section>
+          </aside>
+        </section>
+
+        <section class="metrics-band">
+          <article class="metric-stack">
+            <small>Schema depth</small>
+            <strong>4 layers</strong>
+            <p>
+              Platform, catalog, execution, and analytics are split into
+              numbered files instead of one giant dump.
+            </p>
+          </article>
+          <article class="metric-stack">
+            <small>Seed realism</small>
+            <strong>50-200+</strong>
+            <p>
+              The showcase contract aims for real rows per major table so the UI
+              and diagrams feel populated.
+            </p>
+          </article>
+          <article class="metric-stack">
+            <small>Preview surface</small>
+            <strong>Offline</strong>
+            <p>
+              The UI works as a local prototype with an in-memory API and no
+              backend requirement.
+            </p>
+          </article>
+          <article class="metric-stack">
+            <small>Variation count</small>
+            <strong>3 bets</strong>
+            <p>
+              Operator wall, research notebook, and executive cockpit push the
+              same domain into different products.
+            </p>
+          </article>
+        </section>
+
+        <section class="section-frame">
+          <div class="section-heading">
+            <span class="page-kicker">Domain map</span>
+            <h2>Seven system domains from one sentence.</h2>
+            <p>
+              The public example is structured like a real platform, not a toy
+              ERD. Each domain becomes its own modeling boundary.
+            </p>
+          </div>
+          <div class="domain-grid">
+            <article class="domain-card">
+              <strong>Platform and governance</strong>
+              Users, teams, workspaces, environments, permissions, and audit
+              rules.
+            </article>
+            <article class="domain-card">
+              <strong>Model catalog</strong>
+              Families, variants, providers, precisions, context windows, and
+              release lineage.
+            </article>
+            <article class="domain-card">
+              <strong>Hardware fleet</strong>
+              Accelerators, hosts, regions, clusters, and hardware configuration
+              bundles.
+            </article>
+            <article class="domain-card">
+              <strong>Benchmark programs</strong>
+              Suites, tasks, cases, scoring rubrics, and quality thresholds.
+            </article>
+            <article class="domain-card">
+              <strong>Execution telemetry</strong>
+              Runs, job states, latency, throughput, costs, artifacts, and logs.
+            </article>
+            <article class="domain-card">
+              <strong>Analytics surfaces</strong>
+              Scorecards, dashboards, alerts, denormalized views, and trend
+              aggregation.
+            </article>
+            <article class="domain-card">
+              <strong>Operator workflow</strong>
+              Triage, benchmark comparison, escalation, approval, and reporting
+              loops.
+            </article>
+          </div>
+        </section>
+
+        <section class="section-frame showcase-grid">
+          <article class="artifact-card">
+            <p class="eyebrow">Artifacts</p>
+            <h3>Browse the generated package</h3>
+            <ul class="artifact-list">
+              <li>
+                <a href="./super-schema-output/README.md">Generated README</a>
+              </li>
+              <li>
+                <a href="./super-schema-output/schema/01_platform.sql"
+                  >Schema file 01</a
+                >
+              </li>
+              <li>
+                <a href="./super-schema-output/schema/02_catalog.sql"
+                  >Schema file 02</a
+                >
+              </li>
+              <li>
+                <a href="./super-schema-output/schema/03_execution.sql"
+                  >Schema file 03</a
+                >
+              </li>
+              <li>
+                <a href="./super-schema-output/schema/04_analytics.sql"
+                  >Schema file 04</a
+                >
+              </li>
+              <li><a href="./super-schema-output/seed.sql">Seed data</a></li>
+            </ul>
+          </article>
+          <article class="artifact-card">
+            <p class="eyebrow">Why it matters</p>
+            <h3>It proves the tool, not just the topic.</h3>
+            <ul class="artifact-list">
+              <li>The folder tree stays identical to the public contract.</li>
+              <li>
+                The UI mirrors the schema instead of becoming disconnected demo
+                theater.
+              </li>
+              <li>
+                The variations show different product theses, not cosmetic color
+                swaps.
+              </li>
+              <li>
+                The whole thing remains cloneable, inspectable, and ready for
+                real follow-up commands.
+              </li>
+            </ul>
+          </article>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Showcase deployed inside the tool repo</span>
+        <span
+          ><a href="https://github.com/ychampion/super-schema"
+            >ychampion/super-schema</a
+          ></span
+        >
+      </footer>
     </div>
   </body>
 </html>

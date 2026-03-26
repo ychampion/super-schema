@@ -1,14 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>super-schema</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./assets/site.css" />
+    <link rel="stylesheet" href="./assets/site.css?v=20260326-1" />
   </head>
   <body>
-    <div class="page-shell">
+    <div class="site-shell">
       <header class="masthead">
         <a class="wordmark" href="./index.html">
           <span class="wordmark-mark">SS</span>
@@ -17,135 +17,342 @@
             <span>idea to runnable prototype in one slash command</span>
           </span>
         </a>
-        <nav class="pill-row">
-          <a class="pill" href="https://github.com/ychampion/super-schema">GitHub</a>
-          <a class="pill" href="./command-reference.md">Command reference</a>
-          <a class="pill" href="./showcase/llm-hardware-benchmarking/index.html">Showcase</a>
+        <nav class="site-nav">
+          <a class="nav-link" href="https://github.com/ychampion/super-schema"
+            >GitHub</a
+          >
+          <a class="nav-link" href="./command-reference.html"
+            >Command Reference</a
+          >
+          <a
+            class="nav-link nav-link--accent"
+            href="./showcase/llm-hardware-benchmarking/index.html"
+            >Live Showcase</a
+          >
         </nav>
       </header>
 
-      <section class="hero">
-        <span class="eyebrow">Public launch · tool-first repository</span>
-        <div class="hero-grid">
+      <main>
+        <section class="hero-grid">
           <div class="hero-copy">
-            <h1>Prototype the real thing before the idea cools off.</h1>
-            <p>
-              <strong>super-schema</strong> turns a product idea into a public-ready
-              package with schema files, seed data, diagrams, a browser UI, and
-              multiple design variations. The output is structured so you can ship
-              the mock immediately or lift it into production code with minimal
-              rework.
+            <span class="page-kicker"
+              >Public launch · tool-first repository</span
+            >
+            <h1 class="display-title">
+              Prototype the real system before the idea cools off.
+            </h1>
+            <p class="lede">
+              <strong>super-schema</strong> is the reusable slash-command spec
+              for agentic coding tools that turns a product description into a
+              shareable system package: normalized schema, seed data, runnable
+              UI, Mermaid diagrams, design variations, and GitHub-ready docs in
+              one pass.
             </p>
-            <div class="command-block">
-              <span>/super-schema</span>
-              "LLM hardware benchmarking platform with models, accelerators,
-              benchmarks, hardware configs, inference runs, quality scores, and
-              user dashboards"
+            <div class="command-slab">
+              <span class="command-label">Canonical invocation</span>
+              <code
+                >/super-schema "LLM hardware benchmarking platform with models,
+                accelerators, benchmarks, hardware configs, inference runs,
+                quality scores, and user dashboards"</code
+              >
             </div>
-            <div class="cta-row">
-              <a class="button primary" href="./showcase/llm-hardware-benchmarking/index.html">Open live showcase</a>
-              <a class="button secondary" href="../prompts/super-schema-system-prompt.md">Copy canonical prompt</a>
+            <div class="action-row">
+              <a
+                class="button-link button-link--signal"
+                href="./showcase/llm-hardware-benchmarking/index.html"
+                >Open live showcase</a
+              >
+              <a
+                class="button-link button-link--solid"
+                href="https://github.com/ychampion/super-schema/blob/main/prompts/super-schema-system-prompt.md"
+                >Open canonical prompt</a
+              >
+              <a
+                class="button-link button-link--ghost"
+                href="https://github.com/ychampion/super-schema"
+                >View repository</a
+              >
             </div>
           </div>
-          <aside class="hero-panel">
-            <h2>What the command emits</h2>
-            <ul>
-              <li>15-30+ tables with field-purpose comments and real relationships</li>
-              <li>Seedable SQL that works on the first run</li>
-              <li>Interactive HTML and JavaScript dashboards with a fake API</li>
-              <li>3-10 design and architecture variations for product exploration</li>
-              <li>GitHub-ready output with docs, diagrams, and follow-up iteration hooks</li>
-            </ul>
+          <aside class="hero-rail">
+            <section class="rail-block">
+              <p class="eyebrow">First-pass contract</p>
+              <ul class="rail-list">
+                <li>Ship a runnable first pass in under 60 seconds.</li>
+                <li>
+                  Ask at most one clarifying question when ambiguity blocks the
+                  model.
+                </li>
+                <li>
+                  Preserve 80-90% of the implementation value for real
+                  production work.
+                </li>
+                <li>
+                  Keep schema, UI, diagrams, docs, and variations modular to
+                  avoid context bloat.
+                </li>
+              </ul>
+            </section>
+            <section class="rail-block">
+              <p class="eyebrow">What gets emitted</p>
+              <ul class="rail-list">
+                <li>
+                  15-30+ tables with field-purpose comments, indexes, and
+                  denormalized views.
+                </li>
+                <li>
+                  Migration-shaped SQL and realistic seed data that execute
+                  cleanly on the first run.
+                </li>
+                <li>
+                  An interactive browser prototype with CRUD, search, filters,
+                  charts, and dark mode.
+                </li>
+                <li>
+                  Three or more product and schema variations for actual
+                  decision-making.
+                </li>
+              </ul>
+            </section>
           </aside>
-        </div>
-      </section>
+        </section>
 
-      <section class="section">
-        <h2>What makes it useful</h2>
-        <div class="metrics">
-          <article class="metric-card">
-            <strong>&lt;60s</strong>
-            <span>target time for the first runnable prototype</span>
+        <section class="metrics-band">
+          <article class="metric-stack">
+            <small>Target time</small>
+            <strong>&lt; 60s</strong>
+            <p>
+              The first pass should be runnable before the original context
+              evaporates.
+            </p>
           </article>
-          <article class="metric-card">
+          <article class="metric-stack">
+            <small>Variation range</small>
             <strong>3-10</strong>
-            <span>design and architecture variations per concept</span>
+            <p>
+              Different schema and UI bets so users can choose a real direction,
+              not repaint one mock.
+            </p>
           </article>
-          <article class="metric-card">
+          <article class="metric-stack">
+            <small>Survival rate</small>
             <strong>80-90%</strong>
-            <span>of the implementation value should survive into production work</span>
+            <p>
+              The generated structure is meant to lift into production code with
+              minimal rework.
+            </p>
           </article>
-          <article class="metric-card">
-            <strong>1</strong>
-            <span>clarifying question maximum when ambiguity blocks the model</span>
+          <article class="metric-stack">
+            <small>Clarifying budget</small>
+            <strong>1 question</strong>
+            <p>
+              Ambiguity gets one blocker-clearing question maximum, then the
+              model proceeds with stated defaults.
+            </p>
           </article>
-        </div>
-      </section>
+        </section>
 
-      <section class="section">
-        <h2>Workflow contract</h2>
-        <div class="card-grid">
-          <article class="feature-card">
-            <h3>1. Domain map first</h3>
-            <p>Start with a domain map that decomposes the prompt into business-ready system boundaries.</p>
+        <section class="section-frame split-grid">
+          <div class="section-heading">
+            <span class="page-kicker">Workflow contract</span>
+            <h2>One command, then a full systems pass.</h2>
+            <p>
+              The value is not just UI speed. The value is a complete prototype
+              surface: domain analysis, schema structure, seed data, diagrams, a
+              fake API, and runnable product directions in one modular output
+              tree.
+            </p>
+          </div>
+          <article class="manifesto-card">
+            <p class="eyebrow">Required flow</p>
+            <ol class="flow-list">
+              <li>
+                <strong>Intake and domain map.</strong> Break the prompt into
+                7-10 concrete business domains before generating tables.
+              </li>
+              <li>
+                <strong>Schema and diagrams.</strong> Emit normalized SQL,
+                comments for every field, denormalized views, and Mermaid
+                diagrams that render in GitHub and the browser.
+              </li>
+              <li>
+                <strong>Interactive mock.</strong> Deliver CRUD, filters,
+                search, charts, dark mode, and a variation switcher backed by an
+                in-memory API.
+              </li>
+              <li>
+                <strong>GitHub-ready packaging.</strong> Keep README, schema,
+                docs, and follow-up commands clean enough to publish
+                immediately.
+              </li>
+            </ol>
           </article>
-          <article class="feature-card">
-            <h3>2. Migration-ready schema</h3>
-            <p>Split SQL by domain, comment every field, and add denormalized views for the dashboards people actually need.</p>
-          </article>
-          <article class="feature-card">
-            <h3>3. Runnable mock UI</h3>
-            <p>Ship a browser prototype with CRUD, filters, charts, dark mode, and a variation switcher backed by an in-memory API.</p>
-          </article>
-        </div>
-      </section>
+        </section>
 
-      <section class="section">
-        <h2>Environment adapters</h2>
-        <div class="adapter-grid">
-          <article class="adapter-card">
-            <h3>Claude Code</h3>
-            <p>Drop a command file into `.claude/commands` and keep the canonical prompt as the single source of truth.</p>
-            <a href="./adapters/claude-code.md">Open adapter</a>
-          </article>
-          <article class="adapter-card">
-            <h3>Cursor + Codex</h3>
-            <p>Route `/super-schema` through a reusable rules or prompt file without changing naming, flags, or output layout.</p>
-            <a href="./adapters/cursor.md">Open Cursor adapter</a>
-          </article>
-          <article class="adapter-card">
-            <h3>Hermes, Aider, Continue, Windsurf</h3>
-            <p>Use the same handler grammar with thin wrappers so every environment behaves identically.</p>
-            <a href="./adapters/continue-windsurf.md">Open multi-tool adapters</a>
-          </article>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2>Published showcase</h2>
-        <div class="link-grid">
-          <article class="link-card">
-            <h3>LLM hardware benchmarking platform</h3>
-            <p>The first public example covers model families, accelerators, benchmark suites, inference runs, quality scores, dashboards, alerts, and admin audit trails.</p>
-            <div class="cta-row">
-              <a class="button primary" href="./showcase/llm-hardware-benchmarking/super-schema-output/ui/index.html">Open prototype</a>
-              <a class="button secondary" href="./showcase/llm-hardware-benchmarking/super-schema-output/diagrams/index.html">View diagrams</a>
+        <section class="section-frame command-grid">
+          <article class="frame-card">
+            <p class="eyebrow">Output lattice</p>
+            <h2>Everything stays black-box and liftable.</h2>
+            <div class="data-grid">
+              <div class="data-tile">
+                <strong>Schema</strong>
+                Numbered SQL files split by domain, with indexes, constraints,
+                views, timestamps, and soft deletes where they make sense.
+              </div>
+              <div class="data-tile">
+                <strong>Seed data</strong>
+                Realistic rows that let the prototype feel real instead of empty
+                scaffolding.
+              </div>
+              <div class="data-tile">
+                <strong>UI</strong>
+                Single-file HTML, JS, and CSS or an equally lightweight stack
+                that runs without a backend.
+              </div>
+              <div class="data-tile">
+                <strong>Variations</strong>
+                Distinct product and normalization strategies stored in isolated
+                folders.
+              </div>
             </div>
           </article>
-          <article class="link-card">
-            <h3>Use it as the template</h3>
-            <p>Clone the showcase structure, replace the data model, and keep the same modular boundaries for your own domain.</p>
-            <div class="cta-row">
-              <a class="button primary" href="./showcase/llm-hardware-benchmarking/index.html">Read showcase brief</a>
-              <a class="button secondary" href="./showcase/llm-hardware-benchmarking/super-schema-output/variations/comparison.html">Compare variations</a>
+          <article class="frame-card">
+            <p class="eyebrow">Why teams keep it</p>
+            <ul class="stack-list">
+              <li>No more Figma dead-end followed by schema rework.</li>
+              <li>
+                No more context loss between modeling, UI, and Git publishing.
+              </li>
+              <li>
+                No more "we will normalize it later" debt baked into the first
+                pass.
+              </li>
+              <li>No more one-off prompt forks per environment.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="section-frame split-grid">
+          <div class="section-heading">
+            <span class="page-kicker">Adapters</span>
+            <h2>One canonical prompt, thin wrappers everywhere else.</h2>
+            <p>
+              The repository keeps the logic centralized in a single prompt
+              contract. Claude Code, Cursor, Codex, Hermes CLI, Aider, Continue,
+              and Windsurf only get install instructions and command wiring.
+            </p>
+          </div>
+          <article class="frame-card">
+            <div class="adapter-list">
+              <div class="adapter-row">
+                <strong>Claude Code</strong>
+                <span
+                  >Drop the command into `.claude/commands` and point it at the
+                  canonical prompt without changing flags or behavior.</span
+                >
+                <a
+                  href="https://github.com/ychampion/super-schema/blob/main/docs/adapters/claude-code.md"
+                  >Adapter</a
+                >
+              </div>
+              <div class="adapter-row">
+                <strong>Cursor</strong>
+                <span
+                  >Wrap the same prompt in project rules or slash-command
+                  wiring, keeping `/super-schema` unchanged.</span
+                >
+                <a
+                  href="https://github.com/ychampion/super-schema/blob/main/docs/adapters/cursor.md"
+                  >Adapter</a
+                >
+              </div>
+              <div class="adapter-row">
+                <strong>Codex</strong>
+                <span
+                  >Use the same command contract and prompt file for
+                  terminal-native or desktop sessions.</span
+                >
+                <a
+                  href="https://github.com/ychampion/super-schema/blob/main/docs/adapters/codex.md"
+                  >Adapter</a
+                >
+              </div>
+              <div class="adapter-row">
+                <strong>Hermes / Aider / Continue / Windsurf</strong>
+                <span
+                  >Thin wrappers only. The prompt semantics stay identical
+                  across environments.</span
+                >
+                <a
+                  href="https://github.com/ychampion/super-schema/tree/main/docs/adapters"
+                  >Adapters</a
+                >
+              </div>
             </div>
           </article>
-        </div>
-      </section>
+        </section>
+
+        <section class="section-frame showcase-grid">
+          <article class="resource-card">
+            <p class="eyebrow">Published showcase</p>
+            <h2>LLM hardware benchmarking platform</h2>
+            <p>
+              The first public example proves the workflow with a
+              heavier-than-demo domain: model catalogs, accelerator fleets,
+              benchmark suites, inference telemetry, dashboards, alerts, and
+              audit history.
+            </p>
+            <div class="action-row">
+              <a
+                class="button-link button-link--signal"
+                href="./showcase/llm-hardware-benchmarking/super-schema-output/ui/index.html"
+                >Open prototype</a
+              >
+              <a
+                class="button-link button-link--ghost"
+                href="./showcase/llm-hardware-benchmarking/super-schema-output/diagrams/index.html"
+                >View diagrams</a
+              >
+            </div>
+          </article>
+          <article class="resource-card">
+            <p class="eyebrow">Cloneable artifact</p>
+            <h2>Use the output tree as the template.</h2>
+            <ul class="resource-list">
+              <li>
+                Swap the domain model while keeping the folder contract intact.
+              </li>
+              <li>
+                Convert the chosen schema files into your migration tool of
+                choice.
+              </li>
+              <li>
+                Port the chosen UI or variation into a real app without starting
+                from zero.
+              </li>
+            </ul>
+            <div class="action-row">
+              <a
+                class="button-link button-link--solid"
+                href="./showcase/llm-hardware-benchmarking/index.html"
+                >Read showcase brief</a
+              >
+              <a
+                class="button-link button-link--ghost"
+                href="./showcase/llm-hardware-benchmarking/super-schema-output/variations/comparison.html"
+                >Compare variations</a
+              >
+            </div>
+          </article>
+        </section>
+      </main>
 
       <footer class="footer">
-        <span>Built for public-first prototyping.</span>
-        <span>MIT licensed · maintained by <a href="https://github.com/ychampion">@ychampion</a></span>
+        <span>Public-first prototyping system</span>
+        <span
+          >MIT licensed · maintained by
+          <a href="https://github.com/ychampion">@ychampion</a></span
+        >
       </footer>
     </div>
   </body>

@@ -1,21 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Variation v2</title>
     <style>
-      body { margin: 0; font-family: Georgia, serif; background: #f7f2e8; color: #241f19; }
-      .page { padding: 1.5rem; display: grid; gap: 1rem; }
-      .hero, .content { display: grid; gap: 1rem; grid-template-columns: 0.7fr 1.3fr; }
-      .card { background: rgba(255,255,255,0.85); border: 1px solid rgba(36,31,25,0.08); border-radius: 1.5rem; padding: 1.1rem; box-shadow: 0 16px 42px rgba(36,31,25,0.08); }
-      .eyebrow { font-family: "Trebuchet MS", sans-serif; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.18em; color: #0f766e; }
-      h1, h2, h3 { margin: 0.2rem 0 0.8rem; }
-      .timeline { display: grid; gap: 0.9rem; }
-      .note { border-left: 3px solid #0f766e; padding-left: 0.85rem; }
-      .comparison { display: grid; gap: 0.75rem; }
-      .comparison article { padding: 0.85rem; border-radius: 1rem; background: #fffaf3; }
-      @media (max-width: 900px) { .hero, .content { grid-template-columns: 1fr; } }
+      :root {
+        --paper: #f8f2e7;
+        --paper-2: #f1e7d8;
+        --ink: #221d18;
+        --soft: #62564b;
+        --line: rgba(34, 29, 24, 0.12);
+        --signal: #0f8c78;
+        --accent: #b6633a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(182, 99, 58, 0.08) 120px,
+            transparent 120px
+          ),
+          linear-gradient(rgba(34, 29, 24, 0.07) 1px, transparent 1px),
+          linear-gradient(180deg, var(--paper), var(--paper-2));
+        background-size:
+          auto,
+          100% 34px,
+          auto;
+        color: var(--ink);
+        font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      }
+      .page {
+        padding: 22px;
+        display: grid;
+        gap: 16px;
+      }
+      .hero,
+      .content {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: 0.72fr 1.28fr;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: 0 18px 48px rgba(34, 29, 24, 0.08);
+      }
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--signal);
+        font:
+          700 0.72rem/1.4 Consolas,
+          monospace;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      h1,
+      h2 {
+        margin: 0;
+        letter-spacing: -0.04em;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 5vw, 4rem);
+        line-height: 0.95;
+        max-width: 11ch;
+      }
+      p,
+      li {
+        color: var(--soft);
+        line-height: 1.74;
+      }
+      .note-list,
+      .compare-list {
+        display: grid;
+        gap: 12px;
+      }
+      .note {
+        padding-left: 14px;
+        border-left: 3px solid var(--signal);
+      }
+      .compare-item {
+        border: 1px solid rgba(34, 29, 24, 0.1);
+        border-radius: 18px;
+        background: rgba(255, 250, 243, 0.88);
+        padding: 14px;
+      }
+      .margin-note {
+        border-top: 2px solid var(--accent);
+        padding-top: 12px;
+        margin-top: 18px;
+      }
+      @media (max-width: 900px) {
+        .hero,
+        .content {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
   </head>
   <body>
@@ -23,32 +110,70 @@
       <section class="hero">
         <article class="card">
           <p class="eyebrow">Variation v2</p>
-          <h1>Research notebook for benchmark reasoning</h1>
-          <p>Turn every mutation into a replayable ledger entry. Analysts step through experiment context instead of staring at KPI tiles.</p>
+          <h1>Research notebook for benchmark reasoning.</h1>
+          <p>
+            This version treats the product like a lab journal. Analysts care
+            about sequence, traceability, and why a score changed, not just
+            where a score landed.
+          </p>
+          <div class="margin-note">
+            <p class="eyebrow">Schema stance</p>
+            <p>
+              Runs, score changes, reviewer comments, and alert mutations become
+              append-only events with read models layered on top.
+            </p>
+          </div>
         </article>
         <article class="card">
-          <p class="eyebrow">Schema stance</p>
-          <h2>Immutable event stream</h2>
-          <p>Runs, score changes, reviewer comments, and alert state changes live as append-only records with derived read models on top.</p>
+          <p class="eyebrow">Notebook principle</p>
+          <h2>Preserve the path, not just the result.</h2>
+          <p>
+            Every experiment deserves context: what changed, who approved it,
+            what evidence moved the score, and how that decision compares to
+            earlier runs.
+          </p>
         </article>
       </section>
+
       <section class="content">
         <article class="card">
           <p class="eyebrow">Experiment log</p>
-          <div class="timeline">
-            <div class="note"><strong>08:15</strong><br />Guild Long Context BF16 promoted to the memory relay gauntlet.</div>
-            <div class="note"><strong>09:05</strong><br />Hallucination rate exceeded the red-team threshold on run_091.</div>
-            <div class="note"><strong>10:20</strong><br />Champion Ultra INT8 matched frontier quality with lower cost.</div>
-            <div class="note"><strong>11:40</strong><br />Reviewer approved the grounded-answer trace bundle.</div>
+          <div class="note-list">
+            <div class="note">
+              <strong>08:15</strong><br />Guild Long Context BF16 was promoted
+              into the memory relay gauntlet.
+            </div>
+            <div class="note">
+              <strong>09:05</strong><br />Hallucination rate exceeded the
+              red-team threshold on run_091.
+            </div>
+            <div class="note">
+              <strong>10:20</strong><br />Champion Ultra INT8 matched frontier
+              quality at lower cost.
+            </div>
+            <div class="note">
+              <strong>11:40</strong><br />Reviewer approved the grounded-answer
+              trace bundle for customer sharing.
+            </div>
           </div>
         </article>
         <article class="card">
           <p class="eyebrow">Analyst compare</p>
           <h2>Notebook cards</h2>
-          <div class="comparison">
-            <article><strong>Champion Ultra FP16</strong><br />High confidence reasoning, moderate throughput, expensive but stable.</article>
-            <article><strong>OpenWeights Code FP8</strong><br />Best debugger turnaround, cost sits on the upper edge.</article>
-            <article><strong>Guild Long Context BF16</strong><br />Strong memory relay, still misses some citation-heavy prompts.</article>
+          <div class="compare-list">
+            <div class="compare-item">
+              <strong>Champion Ultra FP16</strong><br />High confidence
+              reasoning, moderate throughput, expensive but stable under long
+              chat prompts.
+            </div>
+            <div class="compare-item">
+              <strong>OpenWeights Code FP8</strong><br />Best debugger
+              turnaround, but its cost profile still needs guardrails.
+            </div>
+            <div class="compare-item">
+              <strong>Guild Long Context BF16</strong><br />Strong memory relay,
+              still misses citation-heavy prompts at the edge.
+            </div>
           </div>
         </article>
       </section>
